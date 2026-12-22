@@ -1,0 +1,207 @@
+<!doctype html>
+<!--
+  Pagina autonoma: CSS qui dentro, nessuno script, nessuna risorsa esterna.
+  I font arrivano dal sito con percorsi assoluti (/fonts/...), come nella 404:
+  la pagina sarà servita da /spesa/ e i percorsi relativi si romperebbero.
+-->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07090d">
+<title>Informativa privacy di Spesa Onesta | Davide O. Zhu</title>
+<meta name="description" content="Cosa resta sul telefono, cosa l'app Spesa Onesta manda al server solo se lo scegli, e cosa non manda mai.">
+<link rel="canonical" href="https://davide-tech.work/spesa/privacy">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307090d'/%3E%3Cpath d='M9 22V10h5.5a6 6 0 010 12z' fill='none' stroke='%23f4f6f8' stroke-width='2.6' stroke-linejoin='round'/%3E%3Ccircle cx='23.5' cy='21' r='2' fill='%237fd0dd'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: "Funnel Display"; src: url("/fonts/funnel-display.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
+@font-face { font-family: "Funnel Sans"; src: url("/fonts/funnel-sans.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
+:root {
+  --notte: oklch(0.11 0.012 252);
+  --notte-2: oklch(0.155 0.015 246);
+  --filo: oklch(1 0 0 / 0.1);
+  --luce: oklch(0.97 0.004 240);
+  --argento: oklch(0.78 0.012 240);
+  --argento-2: oklch(0.64 0.014 240);
+  --ottanio-luce: oklch(0.82 0.095 200);
+  --display: "Funnel Display", system-ui, sans-serif;
+  --corpo: "Funnel Sans", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--notte); }
+body {
+  margin: 0; color: var(--argento); font-family: var(--corpo);
+  font-size: 1.0625rem; line-height: 1.6; letter-spacing: 0.005em;
+  background: radial-gradient(70% 420px at 50% 0%, oklch(0.34 0.06 220 / 0.55), transparent 75%), var(--notte);
+}
+.contenuto { width: min(100% - 40px, 44rem); margin-inline: auto; }
+.barra { border-bottom: 1px solid var(--filo); }
+.barra .contenuto { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1rem; font-size: 0.875rem; }
+a { color: var(--ottanio-luce); text-underline-offset: 0.18em; }
+a:focus-visible { outline: 3px solid var(--ottanio-luce); outline-offset: 3px; border-radius: 6px; }
+.barra a { color: var(--luce); text-decoration: none; }
+header { padding-block: clamp(3rem, 9vw, 6rem) 2rem; }
+.occhiello { margin: 0 0 0.75rem; color: var(--ottanio-luce); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+h1 { margin: 0; color: var(--luce); font-family: var(--display); font-weight: 550; font-size: clamp(2.5rem, 7vw, 4rem); line-height: 1.04; letter-spacing: -0.032em; }
+.lead { margin: 1.25rem 0 0; color: var(--luce); font-size: clamp(1.15rem, 2.1vw, 1.35rem); line-height: 1.45; }
+.data { margin: 1rem 0 0; color: var(--argento-2); font-size: 0.9375rem; }
+section { padding-block: 2.25rem; border-top: 1px solid var(--filo); }
+h2 { margin: 0 0 1rem; color: var(--luce); font-family: var(--display); font-weight: 550; font-size: clamp(1.45rem, 3vw, 1.9rem); line-height: 1.2; letter-spacing: -0.02em; }
+h3 { margin: 1.5rem 0 0.5rem; color: var(--luce); font-family: var(--display); font-weight: 600; font-size: 1.15rem; letter-spacing: -0.012em; }
+p, ul { margin: 0 0 1rem; }
+ul { padding-left: 1.2rem; }
+li { margin-bottom: 0.4rem; }
+li::marker { color: var(--argento-2); }
+strong { color: var(--luce); font-weight: 600; }
+code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.88em; color: var(--luce); }
+.breve { margin: 0; padding: 1.5rem 1.6rem; list-style: none; background: var(--notte-2); border: 1px solid var(--filo); border-radius: 28px; }
+.breve li { margin: 0; padding: 0.6rem 0; border-bottom: 1px solid var(--filo); }
+.breve li:last-child { border-bottom: 0; }
+.mai { padding-left: 0; list-style: none; }
+.mai li { padding-left: 1.6rem; position: relative; }
+.mai li::before { content: "✕"; position: absolute; left: 0; color: var(--argento-2); }
+.da-fare { color: var(--ottanio-luce); font-weight: 600; }
+footer { padding-block: 2rem 2.5rem; border-top: 1px solid var(--filo); color: var(--argento-2); font-size: 0.8125rem; line-height: 1.55; }
+footer a { color: var(--argento); }
+</style>
+</head>
+<body>
+
+<nav class="barra" aria-label="Navigazione">
+  <div class="contenuto">
+    <a href="/">Davide O. Zhu</a>
+    <a href="/spesa/supporto">Supporto di Spesa Onesta</a>
+  </div>
+</nav>
+
+<main class="contenuto">
+
+<header>
+  <p class="occhiello">App Spesa Onesta per iPhone</p>
+  <h1>Informativa privacy</h1>
+  <p class="lead">Spesa Onesta legge i tuoi scontrini sul telefono. Qui trovi cosa resta sull'iPhone, cosa esce solo se lo scegli tu e cosa non esce mai.</p>
+  <p class="data">Ultimo aggiornamento: 22 dicembre 2026.</p>
+</header>
+
+<section aria-labelledby="t-breve">
+  <h2 id="t-breve">In breve</h2>
+  <ul class="breve">
+    <li><strong>Foto e scontrini restano sul telefono.</strong> Il testo si legge sull'iPhone con il riconoscimento del testo di Apple. Non c'è nessun account.</li>
+    <li><strong>Per tutti:</strong> l'app scarica dal nostro server i prezzi di confronto. Questa richiesta non contiene dati tuoi, a parte l'indirizzo IP che accompagna ogni collegamento a internet (e che non salviamo).</li>
+    <li><strong>Solo se accendi "Condividi i prezzi"</strong> (all'inizio è spento) mandi alcune righe dei tuoi scontrini, senza il tuo nome e senza codici che identificano te o il telefono. Puoi spegnerlo quando vuoi.</li>
+    <li><strong>Niente pubblicità, tracciamento, profilazione o strumenti di analisi.</strong> Non vendiamo dati.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="t-titolare">
+  <h2 id="t-titolare">Chi è il titolare</h2>
+  <p>Il titolare del trattamento è <strong>Zhu Ouxiang Davide</strong>, P.IVA 13433450965.</p>
+  <p>Per qualsiasi domanda sulla privacy scrivi a <a href="mailto:davide.ouxiang.zhu@gmail.com">davide.ouxiang.zhu@gmail.com</a> o chiama il <a href="tel:+393519855959">+39 351 985 5959</a>. Non è stato nominato un responsabile della protezione dei dati (DPO): per un trattamento come questo non è obbligatorio.</p>
+</section>
+
+<section aria-labelledby="t-telefono">
+  <h2 id="t-telefono">Cosa resta sul telefono</h2>
+  <ul>
+    <li><strong>Le foto degli scontrini.</strong> Servono solo a leggere il testo, sull'iPhone. L'app non le salva e non le manda da nessuna parte.</li>
+    <li><strong>Gli scontrini letti:</strong> intestazione, data, righe, prezzi, sconti, quantità, totale e le categorie che assegni. Stanno nel database dell'app, sul telefono, e servono per i grafici della spesa e per il confronto dei prezzi.</li>
+    <li><strong>La fotocamera</strong> si apre solo quando tocchi "Fotografa lo scontrino". Con "Scegli dalle foto" l'app vede solo le foto che selezioni, non tutta la libreria.</li>
+    <li><strong>I prezzi scaricati</strong> stanno in un file nella cartella dell'app, sostituito a ogni aggiornamento.</li>
+  </ul>
+  <p>Come i dati di tutte le app, anche questi finiscono nel backup dell'iPhone, se l'hai attivato (iCloud o computer). Quel backup è tuo e lo gestisce Apple: noi non lo vediamo.</p>
+</section>
+
+<section aria-labelledby="t-scarico">
+  <h2 id="t-scarico">Quando l'app si collega al server, per tutti</h2>
+  <p>Quando apri l'app, al massimo ogni 6 ore, chiede al nostro server l'elenco aggiornato dei prezzi di confronto. La richiesta non contiene dati tuoi né dei tuoi scontrini.</p>
+  <p>Come ogni collegamento a internet, porta con sé l'indirizzo IP del telefono e le informazioni tecniche che iOS aggiunge da solo (per esempio la versione del sistema). <strong>Non salviamo l'IP</strong> e non teniamo un registro delle richieste. Solo quando l'app manda prezzi (vedi sotto) il server usa l'IP per un attimo, in memoria, per bloccare chi ne manda troppi.</p>
+  <p>La base giuridica è il nostro <strong>legittimo interesse</strong> (art. 6, par. 1, lett. f del GDPR) a farti vedere i prezzi aggiornati nel confronto che usi: il trattamento è minimo e dura il tempo della richiesta. Senza rete l'app funziona lo stesso, con i prezzi che ha già.</p>
+</section>
+
+<section aria-labelledby="t-condividi">
+  <h2 id="t-condividi">"Condividi i prezzi": solo se lo accendi</h2>
+  <p>I prezzi di confronto vengono dagli scontrini di chi usa l'app. All'inizio la condivisione è <strong>spenta</strong>. L'app te la propone una volta, dopo il primo scontrino letto bene; puoi accenderla o spegnerla quando vuoi toccando <strong>ⓘ nella schermata Scontrini</strong>, alla voce "Condividi i prezzi". L'app funziona uguale anche se resta spenta.</p>
+
+  <h3>Quali scontrini</h3>
+  <p>Solo quelli che rispettano tutte queste condizioni: le righe fanno il totale stampato; la data è stata letta dallo scontrino; è uno scontrino fiscale italiano ("documento commerciale"); la catena è una di quelle che l'app riconosce; non è lo scontrino d'esempio; non è già stato mandato.</p>
+
+  <h3>Cosa si manda, di ogni scontrino</h3>
+  <ul>
+    <li><strong>La catena</strong> (per esempio Conad), <strong>il CAP del negozio</strong> letto dall'intestazione (non il tuo) e <strong>il giorno</strong> dell'acquisto, senza l'ora. Insieme, CAP e giorno dicono in quale zona e in che giorno è stata fatta quella spesa, ma non chi l'ha fatta: non sono legati a te né al tuo telefono.</li>
+    <li><strong>Solo le righe abbinate a uno dei prodotti di confronto</strong> e con una quantità vera (peso, litri o confezioni). Per ognuna: un codice del prodotto (per esempio <code>petto-di-pollo</code>, non la descrizione stampata), il prezzo pieno, lo sconto, la quantità e l'unità. Se nessuna riga è abbinata, non si manda niente.</li>
+    <li><strong>Un'impronta dello scontrino</strong>: un codice casuale creato dall'app per quello scontrino, che serve solo a scartare lo stesso scontrino mandato due volte. Non contiene niente dello scontrino né di te.</li>
+  </ul>
+  <p>Il server aggiunge il giorno in cui lo scontrino arriva.</p>
+
+  <h3>Cosa non si manda mai</h3>
+  <ul class="mai">
+    <li>Le foto e il testo letto dallo scontrino.</li>
+    <li>L'intestazione e il piede dello scontrino (nome e indirizzo del negozio, numero dello scontrino, cassa).</li>
+    <li>L'ora d'acquisto, il totale e il metodo di pagamento.</li>
+    <li>Le descrizioni delle righe e le righe non abbinate a un prodotto di confronto.</li>
+    <li>Il tuo nome, la tua email o un account (l'app non ne ha).</li>
+    <li>Identificativi del telefono o dell'installazione. La posizione del telefono: l'app non la chiede e non la usa.</li>
+  </ul>
+
+  <h3>A cosa serve e su quale base</h3>
+  <p>Le righe servono a calcolare il <strong>prezzo mediano</strong> di ogni prodotto in ogni catena, che l'app mostra a tutti nella scheda Risparmi con la scritta "da N scontrini". Un prezzo si pubblica solo se viene da almeno 2 scontrini diversi. I prezzi mediani sono pubblici: chiunque può scaricarli dal server, come fa l'app.</p>
+  <p>La base giuridica è il tuo <strong>consenso</strong> (art. 6, par. 1, lett. a del GDPR). Lo revochi spegnendo "Condividi i prezzi": da quel momento l'app non manda più niente. La revoca non rende illecito quello che era stato mandato prima.</p>
+</section>
+
+<section aria-labelledby="t-collegare">
+  <h2 id="t-collegare">Si possono collegare a te?</h2>
+  <p>Per come sono fatte, noi non possiamo risalire a chi ha mandato le righe: non contengono nomi né codici del telefono, non salviamo l'IP, non c'è l'ora. Per questo non possiamo dirti quali righe del server sono tue, né mandartele, né cancellarle solo perché ce lo chiedi.</p>
+  <p>Il GDPR prevede proprio questo caso: se il titolare non è in grado di identificare l'interessato, i diritti di accesso, rettifica, cancellazione, limitazione e portabilità non si applicano, a meno che sia tu a darci informazioni in più per ritrovare i dati (art. 11). In pratica: se hai ancora lo scontrino nell'app e vuoi toglierlo dal server, scrivici <strong>catena, giorno, CAP del negozio e i prodotti con il loro prezzo</strong> come li vedi nell'app. Cerchiamo lo scontrino con quei dati e, se lo troviamo, lo cancelliamo. Senza questi dati non possiamo trovarlo.</p>
+</section>
+
+<section aria-labelledby="t-fornitori">
+  <h2 id="t-fornitori">Chi altro vede i dati</h2>
+  <h3>Cloudflare</h3>
+  <p>Il server gira su Cloudflare Workers e il database su Cloudflare D1, servizi di <strong>Cloudflare, Inc.</strong> (Stati Uniti). Cloudflare tratta i dati per nostro conto come responsabile del trattamento (art. 28 del GDPR), in base al suo accordo sul trattamento dei dati: per contratto può usarli solo per fornirci il servizio e deve proteggerli. Cloudflare vede l'IP in transito per consegnare la richiesta e proteggere la propria rete.</p>
+  <p>Le richieste arrivano al punto della rete di Cloudflare più vicino a te. Il database è creato con la giurisdizione europea di Cloudflare: le righe salvate restano nell'Unione europea. Per i dati che passano negli Stati Uniti Cloudflare aderisce all'EU-U.S. Data Privacy Framework e, in alternativa, usa le clausole contrattuali standard della Commissione europea.</p>
+  <h3>Apple</h3>
+  <p>L'app si scarica dall'App Store: per questo Apple tratta i suoi dati secondo la propria informativa. Se nelle impostazioni dell'iPhone hai scelto di condividere le analisi con gli sviluppatori, Apple ci mostra rapporti sugli arresti anomali e statistiche d'uso aggregate. Lo decide Apple con le sue regole; nell'app non c'è nessuno strumento di analisi nostro o di altri.</p>
+  <p>Non diamo i dati a nessun altro.</p>
+</section>
+
+<section aria-labelledby="t-conservazione">
+  <h2 id="t-conservazione">Per quanto tempo</h2>
+  <ul>
+    <li><strong>Sul telefono:</strong> finché non li cancelli tu. Elimini uno scontrino tenendolo premuto nell'elenco; elimini tutto cancellando l'app.</li>
+    <li><strong>Sul server:</strong> per calcolare i prezzi si usano solo gli scontrini con data degli ultimi 90 giorni. Il server tiene solo gli scontrini con data degli ultimi 90 giorni: ogni notte quelli più vecchi si cancellano in automatico, con le loro righe.</li>
+    <li><strong>L'indirizzo IP:</strong> non si salva.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="t-niente">
+  <h2 id="t-niente">Cosa non facciamo</h2>
+  <p>Niente pubblicità, niente tracciamento tra app e siti, niente profilazione, niente strumenti di analisi, niente decisioni automatiche che ti riguardano. Non vendiamo e non cediamo dati.</p>
+</section>
+
+<section aria-labelledby="t-minori">
+  <h2 id="t-minori">Minori</h2>
+  <p>Spesa Onesta non è pensata per i bambini. In Italia, per acconsentire da soli a un servizio come la condivisione dei prezzi servono 14 anni (art. 2-quinquies del Codice privacy): se ne hai meno, non accendere "Condividi i prezzi" senza un genitore. L'app non chiede l'età e non raccoglie dati per sapere chi la usa.</p>
+</section>
+
+<section aria-labelledby="t-diritti">
+  <h2 id="t-diritti">I tuoi diritti</h2>
+  <p>Hai diritto di chiedere accesso, rettifica, cancellazione e limitazione dei dati che ti riguardano, di opporti al trattamento basato sul legittimo interesse e di revocare il consenso, nei limiti spiegati sopra per i dati che non possiamo collegare a te. I dati sul telefono sono già sotto il tuo controllo: li vedi e li cancelli dall'app.</p>
+  <p>Per esercitarli scrivi a <a href="mailto:davide.ouxiang.zhu@gmail.com">davide.ouxiang.zhu@gmail.com</a>: rispondiamo entro un mese. Se pensi che i tuoi dati siano trattati male, puoi fare reclamo al <a href="https://www.garanteprivacy.it">Garante per la protezione dei dati personali</a>.</p>
+</section>
+
+<section aria-labelledby="t-modifiche">
+  <h2 id="t-modifiche">Modifiche</h2>
+  <p>Se questa informativa cambia, la nuova versione è su questa pagina, con la data in alto. Se cambia cosa si manda al server, l'app ti chiederà di nuovo il consenso.</p>
+  <p>Questa pagina è servita da GitHub Pages: non usa cookie né script e carica solo i caratteri dal sito stesso. Come ogni sito, GitHub può registrare l'IP di chi la visita per motivi di sicurezza.</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="contenuto">
+    <p>Zhu Ouxiang Davide, P.IVA 13433450965. <a href="/spesa/supporto">Supporto</a> · <a href="/">davide-tech.work</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
